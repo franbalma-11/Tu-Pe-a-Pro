@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TU PEÑA PRO | Entradas y Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="musica-fondo" loop>
+        <source src="eterno-amor.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="pantalla-bienvenida">
+        <div class="sol-argentino">☀️</div>
+        <h1>BIENVENIDO</h1>
+        <h2>A TU PEÑA PRO</h2>
+        <button onclick="entrarApp()">CONTINUAR A LA COMPRA ⬇</button>
+    </div>
+
+    <div id="app-principal" style="display: none;">
+
+        <nav class="ticketek-nav">
+            <div class="nav-container">
+                <div class="logo">🎸 TU PEÑA PRO</div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar artista, evento o lugar...">
+                </div>
+                <div class="nav-actions">
+                    <button id="btn-musica" onclick="toggleMusica()" style="background:none; border:1px solid #FFEA00; color:#FFEA00; padding:5px 10px; cursor:pointer; border-radius:5px;">⏸ Música</button>
+                    <span class="btn-login">MI CUENTA</span>
+                    <div class="cart-btn">
+                        🛒 MIS RESERVAS (<span id="cantidad-carrito">0</span>) | <span id="total-carrito">$0</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero-banner">
+            <img src="https://assets.dev-filo.dift.io/img/2020/11/12/mercedes-sosa-google-1140x658_re.jpg" alt="Mercedes Sosa" class="hero-img">
+            <div class="hero-content">
+                <span class="hero-tag">GIRA NACIONAL 2026</span>
+                <h1>LA VOZ DE TU EVENTO</h1>
+                <p>Booking oficial de artistas para festivales y peñas privadas.</p>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>TIPO DE ESCENARIO</label>
+                    <select id="tipo-escenario" onchange="actualizarPrecios()">
+                        <option value="1">Peña Privada (Caché Base)</option>
+                        <option value="1.2">Festival Provincial (+20%)</option>
+                        <option value="1.5">Escenario Mayor (+50%)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>GÉNERO MUSICAL</label>
+                    <select id="filtro-genero" onchange="filtrarCatalogo()">
+                        <option value="Todos">Todos los estilos</option>
+                        <option value="Tradicional">Tradicional</option>
+                        <option value="Chamamé">Chamamé</option>
+                        <option value="Pop Folklórico">Pop / Fusión</option>
+                    </select>
+                </div>
+            </div>
+
+            <section class="events-section">
+                <h2 class="section-title">PRÓXIMOS ARTISTAS DISPONIBLES</h2>
+                <div id="contenedor-bandas" class="grid-bandas"></div>
+            </section>
+        </main>
+
+        <section class="sponsors-section">
+            <p>MAIN SPONSORS</p>
+            <div class="sponsors-grid">
+                <img src="https://i.pinimg.com/736x/83/94/71/8394710197561940f4eb0c99f4d2e3f8.jpg" alt="Fernet Branca">
+                <img src="https://static.misionesonline.news/wp-content/uploads/2020/04/16150119/BM-PastillaLOGOnuevoazul-st-1.png" alt="Banco Macro">
+                <img src="https://pop.pritty.com.ar/img/logo_home.png" alt="Pritty">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Logo_Secco_2018.png" alt="Secco">
+            </div>
+        </section>
+
+        <footer class="ticketek-footer">
+            <div class="footer-content">
+                <div>
+                    <h4>ATENCIÓN AL PRODUCTOR</h4>
+                    <p>Tel: 3794905298</p>
+                    <p>Email: folkloreprivado@gmail.com</p>
+                </div>
+                <div>
+                    <h4>MEDIOS DE PAGO</h4>
+                    <p>Visa, MasterCard, MercadoPago, Transferencia.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>TU PEÑA PRO © 2026. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
